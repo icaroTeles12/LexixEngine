@@ -157,6 +157,13 @@ int main() {
             if (ImGui::Button("Save")) engine.SaveRoom(roomBuf);
                 ImGui::SameLine();
                 if (ImGui::Button("Projects")) engine.showProjectHub = true;
+                ImGui::SameLine();
+                if (ImGui::Button("Export")) {
+                    std::string outPath;
+                    if (engine.ExportProject(engine.currentProject, &outPath)) {
+                        engine.SaveRoom(roomBuf);
+                    }
+                }
             if (ImGui::Button("Load")) {
                 engine.LoadRoom(roomBuf);
                 std::snprintf(roomBuf, sizeof(roomBuf), "%s", engine.currentRoom.c_str());
@@ -724,6 +731,10 @@ int main() {
                     ImGui::AlignTextToFramePadding();
                     ImGui::Text("%s", p.c_str());
                     ImGui::SameLine(180);
+                    if (ImGui::Button("Exportar")) {
+                        engine.ExportProject(p);
+                    }
+                    ImGui::SameLine();
                     if (ImGui::Button("Abrir")) {
                         engine.OpenProject(p);
                         std::snprintf(roomBuf, sizeof(roomBuf), "%s", engine.currentRoom.c_str());
@@ -802,7 +813,6 @@ int main() {
         // LEXIX_VIEWPORT_PAN_ZOOM_END
 
 
- (fallback global)
         if (!engine.isPlaying && ImGui::IsWindowHovered(ImGuiHoveredFlags_AnyWindow)) {
             float wheel = ImGui::GetIO().MouseWheel;
             if (wheel != 0.0f) {

@@ -209,6 +209,7 @@ public:
     bool CreateProject(const std::string& name, int templateIdx = 0);
     bool OpenProject(const std::string& name);
     bool DeleteProject(const std::string& name);
+    bool ExportProject(const std::string& name, std::string* outDest = nullptr);
     std::string currentRoom = "main";
     std::vector<GameObject> objects;
     std::vector<SpriteAsset> sprites;

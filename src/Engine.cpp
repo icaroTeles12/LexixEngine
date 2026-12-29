@@ -908,6 +908,45 @@ bool Engine::OpenProject(const std::string& name) {
     return true;
 }
 
+bool Engine::ExportProject(const std::string& name, std::string* outDest) {
+    std::string id = SanitizeId(name);
+    std::string srcDir = ProjectDir(id);
+    std::error_code ec;
+    if (!fs::exists(srcDir, ec)) {
+        Log("[EXPORT ERR] Projeto nao encontrado: " + id);
+        return false;
+    }
+
+    if (currentProject == id && !isPlaying) {
+        SaveRoom(currentRoom);
+    }
+
+    std::string dstDir = "dist/" + id;
+    fs::remove_all(dstDir, ec);
+    fs::create_directories(dstDir + "/assets", ec);
+
+    if (fs::exists("LexixRuntime", ec)) {
+        fs::copy_file("LexixRuntime", dstDir + "/LexixRuntime", fs::copy_options::overwrite_existing, ec);
+        fs::permissions(dstDir + "/LexixRuntime",
+                        fs::perms::owner_exec | fs::perms::group_exec | fs::perms::others_exec,
+                        fs::perm_options::add, ec);
+    }
+
+    if (fs::exists(srcDir + "/assets", ec)) {
+        fs::copy(srcDir + "/assets", dstDir + "/assets", fs::copy_options::recursive | fs::copy_options::overwrite_existing, ec);
+    }
+
+    for (const auto& entry : fs::recursive_directory_iterator(dstDir, ec)) {
+        if (entry.is_regular_file() && entry.path().extension() == ".bak") {
+            fs::remove(entry.path(), ec);
+        }
+    }
+
+    if (outDest) *outDest = dstDir;
+    Log("[EXPORT] Projeto exportado para: " + dstDir);
+    return true;
+}
+
 bool Engine::DeleteProject(const std::string& name) {
     std::string id = SanitizeId(name);
     std::string dir = ProjectDir(id);
