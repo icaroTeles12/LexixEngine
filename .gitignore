@@ -7,3 +7,9 @@ external/
 imgui.ini
 assets/rooms/*.json.bak
 LexixRuntime
+.export-stage/
+build-win/
+.build-win-raylib/
+release/
+site/
+external/win64/
