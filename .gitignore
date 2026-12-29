@@ -5,3 +5,5 @@ external/raylib/src/*.o
 external/raylib/src/libraylib.a
 external/
 imgui.ini
+assets/rooms/*.json.bak
+LexixRuntime
