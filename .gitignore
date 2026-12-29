@@ -1,0 +1,7 @@
+LexixEngine
+*.o
+*.a
+external/raylib/src/*.o
+external/raylib/src/libraylib.a
+external/
+imgui.ini
